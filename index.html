@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>القناة</title>
+<style>
+body {
+    background: black;
+    color: white;
+    text-align: center;
+    font-family: Arial;
+}
+video {
+    width: 80%;
+    margin-top: 50px;
+    border-radius: 15px;
+}
+</style>
+</head>
+<body>
+
+<h2>📺 القناة</h2>
+
+<video id="videoPlayer" controls autoplay></video>
+
+<script>
+function loadVideo() {
+    let videoURL = localStorage.getItem("videoURL");
+
+    if (videoURL) {
+        document.getElementById("videoPlayer").src = videoURL;
+    } else {
+        alert("مفيش فيديو");
+    }
+}
+
+// تحميل الفيديو تلقائي
+window.onload = loadVideo;
+
+// تحديث لو اتغير
+window.addEventListener("storage", loadVideo);
+</script>
+
+</body>
+</html>
